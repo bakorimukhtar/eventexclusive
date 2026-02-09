@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventExclusive KN — Dev Hub</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <meta name="color-scheme" content="dark light" />
+  </head>
+
+  <body class="min-h-screen bg-black text-white">
+    <!-- Background -->
+    <div class="absolute inset-0">
+      <div class="absolute inset-0 bg-gradient-to-b from-zinc-950 via-black to-zinc-950"></div>
+      <div class="absolute inset-0 opacity-20 [background-image:radial-gradient(#ffffff_1px,transparent_1px)] [background-size:22px_22px]"></div>
+    </div>
+
+    <main class="relative mx-auto max-w-6xl px-4 py-10 sm:py-14">
+      <!-- Header -->
+      <header class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight">
+            EventExclusive KN — Dev & PM Hub
+          </h1>
+          <p class="mt-2 text-sm text-white/70 max-w-2xl">
+            One place to navigate modules, track build progress, and keep notes while developing the system.
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-white/50">
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Local Dev</span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Admin / CEO / Organizer</span>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Realtime Monitoring (no video)</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-4 w-full sm:w-auto">
+          <p class="text-xs text-white/60">Last updated</p>
+          <p class="mt-1 text-sm font-semibold" id="lastUpdated">—</p>
+          <button
+            id="touchUpdatedBtn"
+            class="mt-3 w-full rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 transition"
+          >
+            Update timestamp
+          </button>
+        </div>
+      </header>
+
+      <!-- Quick navigation -->
+      <section class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <!-- Admin -->
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold">Admin Module</h2>
+              <p class="mt-1 text-sm text-white/70">
+                Create events, assign organizers, manage timeline templates, and system settings.
+              </p>
+            </div>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">MVP</span>
+          </div>
+
+          <div class="mt-4 flex flex-col gap-2">
+            <a
+              href="./admin/login.html"
+              class="rounded-xl bg-white px-4 py-3 text-center text-sm font-semibold text-black hover:bg-zinc-200 transition"
+            >
+              Open Admin Login
+            </a>
+            <div class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
+              Path: <span class="text-white/80">./admin/login.html</span>
+            </div>
+          </div>
+
+          <ul class="mt-4 text-sm text-white/70 space-y-2">
+            <li>• Admin login (custom table auth)</li>
+            <li>• Dashboard shell + navigation</li>
+            <li>• Create event + list events</li>
+          </ul>
+        </div>
+
+        <!-- CEO -->
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold">CEO Module</h2>
+              <p class="mt-1 text-sm text-white/70">
+                Monitor event progress live (timeline, tasks, check-ins, incidents, media uploads).
+              </p>
+            </div>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">Planned</span>
+          </div>
+
+          <div class="mt-4 flex flex-col gap-2">
+            <a
+              href="#"
+              class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white/80 hover:bg-white/10 transition"
+              aria-disabled="true"
+              onclick="return false;"
+            >
+              CEO Dashboard (coming soon)
+            </a>
+            <div class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
+              Planned: <span class="text-white/80">/ceo/</span>
+            </div>
+          </div>
+
+          <ul class="mt-4 text-sm text-white/70 space-y-2">
+            <li>• Global view of events</li>
+            <li>• Realtime activity feed</li>
+            <li>• Alerts for incidents / delays</li>
+          </ul>
+        </div>
+
+        <!-- Organizer -->
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-base font-semibold">Organizer Module</h2>
+              <p class="mt-1 text-sm text-white/70">
+                Manage assigned events, registration links, verification/check-ins, and timeline updates.
+              </p>
+            </div>
+            <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">Planned</span>
+          </div>
+
+          <div class="mt-4 flex flex-col gap-2">
+            <a
+              href="#"
+              class="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center text-sm font-semibold text-white/80 hover:bg-white/10 transition"
+              aria-disabled="true"
+              onclick="return false;"
+            >
+              Organizer Dashboard (coming soon)
+            </a>
+            <div class="rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-xs text-white/60">
+              Planned: <span class="text-white/80">/organizer/</span>
+            </div>
+          </div>
+
+          <ul class="mt-4 text-sm text-white/70 space-y-2">
+            <li>• My events</li>
+            <li>• Registration + QR tokens</li>
+            <li>• Verification / check-in</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Progress tracker + Notes -->
+      <section class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <!-- Progress -->
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="text-base font-semibold">Build Progress</h2>
+            <button
+              id="resetProgressBtn"
+              class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/70 hover:bg-white/10 hover:text-white transition"
+            >
+              Reset
+            </button>
+          </div>
+          <p class="mt-1 text-sm text-white/70">
+            Tick items as you complete them. Saved locally in your browser.
+          </p>
+
+          <div class="mt-4 space-y-4" id="progressList">
+            <!-- JS renders checklist -->
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+          <h2 class="text-base font-semibold">Dev Notes / Changelog</h2>
+          <p class="mt-1 text-sm text-white/70">
+            Keep quick notes for what changed today. Saved locally.
+          </p>
+
+          <textarea
+            id="notes"
+            class="mt-4 h-56 w-full rounded-2xl border border-white/10 bg-black/40 p-4 text-sm text-white placeholder-white/40 outline-none focus:border-white/30"
+            placeholder="Example:
+- Fixed dashboard hamburger menu on mobile
+- Added events table + RLS policy
+- Next: build Assign Organizer page"
+          ></textarea>
+
+          <div class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              id="saveNotesBtn"
+              class="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 transition"
+            >
+              Save Notes
+            </button>
+            <div class="text-xs text-white/50">
+              Last saved: <span id="notesSavedAt">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="mt-10 text-center text-xs text-white/40">
+        <span id="year"></span> • EventExclusive KN • Dev Hub
+      </footer>
+    </main>
+
+    <script>
+      const LS = {
+        lastUpdated: "ee_devhub_last_updated",
+        progress: "ee_devhub_progress",
+        notes: "ee_devhub_notes",
+        notesSavedAt: "ee_devhub_notes_saved_at",
+      };
+
+      const checklist = [
+        { id: "admin-login", title: "Admin login (custom admin table)", area: "Admin" },
+        { id: "admin-dashboard-shell", title: "Admin dashboard shell + navigation", area: "Admin" },
+        { id: "events-table", title: "Create events + list events", area: "Admin" },
+        { id: "assign-organizer", title: "Assign organizer to event (event_members)", area: "Admin" },
+        { id: "timeline-stages", title: "Timeline stages per event (event_timeline_stages)", area: "Admin" },
+        { id: "timeline-templates", title: "Timeline template builder", area: "Admin" },
+        { id: "organizer-login", title: "Organizer login + event access", area: "Organizer" },
+        { id: "attendee-registration", title: "Attendee registration + QR token", area: "Organizer" },
+        { id: "verification", title: "Verification / check-in page", area: "Organizer" },
+        { id: "ceo-dashboard", title: "CEO dashboard (read-only monitoring)", area: "CEO" },
+        { id: "realtime-feed", title: "Realtime feed (timeline/tasks/checkins/media)", area: "Realtime" },
+        { id: "media-upload", title: "Media upload + gallery", area: "Realtime" },
+      ];
+
+      const $ = (id) => document.getElementById(id);
+
+      function nowPretty() {
+        return new Date().toLocaleString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      function loadProgress() {
+        try {
+          return JSON.parse(localStorage.getItem(LS.progress) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function saveProgress(obj) {
+        localStorage.setItem(LS.progress, JSON.stringify(obj));
+        localStorage.setItem(LS.lastUpdated, nowPretty());
+        renderLastUpdated();
+      }
+
+      function renderLastUpdated() {
+        const v = localStorage.getItem(LS.lastUpdated) || "—";
+        $("lastUpdated").textContent = v;
+      }
+
+      function renderChecklist() {
+        const progress = loadProgress();
+        const root = $("progressList");
+        root.innerHTML = "";
+
+        checklist.forEach((item) => {
+          const checked = !!progress[item.id];
+
+          const row = document.createElement("div");
+          row.className =
+            "flex items-start gap-3 rounded-2xl border border-white/10 bg-black/30 p-4";
+
+          row.innerHTML = `
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-white" ${checked ? "checked" : ""} data-id="${item.id}" />
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <p class="text-sm font-semibold text-white">${item.title}</p>
+                <span class="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/70">${item.area}</span>
+              </div>
+              <p class="mt-1 text-xs text-white/50">ID: ${item.id}</p>
+            </div>
+          `;
+
+          root.appendChild(row);
+        });
+
+        root.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener("change", (e) => {
+            const id = e.target.dataset.id;
+            const progress = loadProgress();
+            progress[id] = e.target.checked;
+            saveProgress(progress);
+          });
+        });
+      }
+
+      function loadNotes() {
+        const notes = localStorage.getItem(LS.notes) || "";
+        $("notes").value = notes;
+        $("notesSavedAt").textContent = localStorage.getItem(LS.notesSavedAt) || "—";
+      }
+
+      function saveNotes() {
+        localStorage.setItem(LS.notes, $("notes").value || "");
+        const t = nowPretty();
+        localStorage.setItem(LS.notesSavedAt, t);
+        localStorage.setItem(LS.lastUpdated, t);
+        $("notesSavedAt").textContent = t;
+        renderLastUpdated();
+      }
+
+      $("saveNotesBtn").addEventListener("click", saveNotes);
+
+      $("resetProgressBtn").addEventListener("click", () => {
+        localStorage.removeItem(LS.progress);
+        localStorage.setItem(LS.lastUpdated, nowPretty());
+        renderChecklist();
+        renderLastUpdated();
+      });
+
+      $("touchUpdatedBtn").addEventListener("click", () => {
+        localStorage.setItem(LS.lastUpdated, nowPretty());
+        renderLastUpdated();
+      });
+
+      $("year").textContent = new Date().getFullYear();
+
+      // Init
+      if (!localStorage.getItem(LS.lastUpdated)) {
+        localStorage.setItem(LS.lastUpdated, nowPretty());
+      }
+      renderLastUpdated();
+      renderChecklist();
+      loadNotes();
+    </script>
+  </body>
+</html>

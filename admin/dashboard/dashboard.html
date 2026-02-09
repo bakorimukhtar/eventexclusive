@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <meta name="color-scheme" content="dark light" />
+  </head>
+
+  <body class="min-h-screen bg-black text-white">
+    <!-- App -->
+    <div class="min-h-screen">
+      <!-- Mobile top bar -->
+      <div class="lg:hidden sticky top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur">
+        <div class="flex items-center justify-between px-4 py-3">
+          <button
+            id="mobileMenuBtn"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10 transition"
+            aria-label="Open menu"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none">
+              <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Menu
+          </button>
+
+          <div class="text-sm text-white/70">
+            <span class="font-medium text-white" id="mobileUserName">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex">
+        <!-- Sidebar -->
+        <aside
+          id="sidebar"
+          class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full border-r border-white/10 bg-zinc-950/95 backdrop-blur lg:translate-x-0 lg:static lg:z-auto"
+        >
+          <div class="flex h-full flex-col">
+            <!-- Brand -->
+            <div class="px-5 py-5 border-b border-white/10">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-lg font-semibold tracking-tight">Admin Console</div>
+                  <div class="text-xs text-white/50">EventExclusive KN (MVP)</div>
+                </div>
+                <button
+                  id="closeMobileMenuBtn"
+                  class="lg:hidden rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm hover:bg-white/10 transition"
+                  aria-label="Close menu"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- User card -->
+            <div class="px-5 py-4 border-b border-white/10">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-sm text-white/60">Signed in as</p>
+                    <p class="mt-1 truncate text-base font-semibold" id="sidebarFullName">—</p>
+                    <p class="mt-1 truncate text-xs text-white/50" id="sidebarEmail">—</p>
+                  </div>
+                  <span
+                    id="sidebarRole"
+                    class="shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80"
+                  >
+                    —
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 overflow-y-auto px-3 py-4">
+              <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-white/40">
+                Main
+              </p>
+
+              <a href="#"
+                 class="nav-link group flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-white/80 hover:bg-white/10 hover:text-white transition"
+                 data-page="overview">
+                <svg class="h-5 w-5 text-white/60 group-hover:text-white" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5Z"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Overview
+              </a>
+
+              <a href="#"
+                 class="nav-link group flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-white/80 hover:bg-white/10 hover:text-white transition"
+                 data-page="events">
+                <svg class="h-5 w-5 text-white/60 group-hover:text-white" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 7V3m8 4V3M4 11h16M6 21h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Events
+              </a>
+
+              <a href="#"
+                 class="nav-link group flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-white/80 hover:bg-white/10 hover:text-white transition"
+                 data-page="create-event">
+                <svg class="h-5 w-5 text-white/60 group-hover:text-white" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Create Event
+              </a>
+
+              <p class="mt-6 px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-white/40">
+                Management
+              </p>
+
+              <a href="#"
+                 class="nav-link group flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-white/80 hover:bg-white/10 hover:text-white transition"
+                 data-page="organizers">
+                <svg class="h-5 w-5 text-white/60 group-hover:text-white" viewBox="0 0 24 24" fill="none">
+                  <path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Organizers
+              </a>
+
+              <a href="#"
+                 class="nav-link group flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-white/80 hover:bg-white/10 hover:text-white transition"
+                 data-page="assign-organizer">
+                <svg class="h-5 w-5 text-white/60 group-hover:text-white" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M20 21V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Assign Organizer
+              </a>
+
+              <a href="#"
+                 class="nav-link group flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-white/80 hover:bg-white/10 hover:text-white transition"
+                 data-page="timeline-templates">
+                <svg class="h-5 w-5 text-white/60 group-hover:text-white" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Timeline Templates
+              </a>
+
+              <a href="#"
+                 class="nav-link group flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-white/80 hover:bg-white/10 hover:text-white transition"
+                 data-page="settings">
+                <svg class="h-5 w-5 text-white/60 group-hover:text-white" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M19.4 15a7.97 7.97 0 0 0 .1-1 7.97 7.97 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a8.3 8.3 0 0 0-1.7-1l-.3-2.6H9l-.3 2.6a8.3 8.3 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.97 7.97 0 0 0-.1 1 7.97 7.97 0 0 0 .1 1l-2 1.6 2 3.4 2.4-1a8.3 8.3 0 0 0 1.7 1l.3 2.6h6l.3-2.6a8.3 8.3 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6Z"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Settings
+              </a>
+            </nav>
+
+            <!-- Footer -->
+            <div class="border-t border-white/10 p-4">
+              <button
+                id="logoutBtn"
+                class="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition"
+              >
+                Logout
+              </button>
+              <p class="mt-3 text-center text-xs text-white/40">
+                <span id="footerYear"></span> • Admin Console
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div
+          id="overlay"
+          class="fixed inset-0 z-40 hidden bg-black/60 lg:hidden"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Main content -->
+        <div class="flex-1 lg:ml-0">
+          <!-- Desktop top bar -->
+          <header class="sticky top-0 z-30 hidden lg:block border-b border-white/10 bg-black/70 backdrop-blur">
+            <div class="flex items-center justify-between px-6 py-4">
+              <div>
+                <h2 class="text-lg font-semibold tracking-tight" id="pageTitle">Overview</h2>
+                <p class="text-xs text-white/50" id="pageSubtitle">Welcome back. Monitor and manage your operations.</p>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="text-right leading-tight">
+                  <div class="text-sm font-medium" id="topUserName">—</div>
+                  <div class="text-xs text-white/50" id="topUserMeta">—</div>
+                </div>
+                <div class="h-10 w-10 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-sm font-semibold">
+                  <span id="userInitials">—</span>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <main class="p-4 sm:p-6 lg:p-8">
+            <!-- Quick Stats -->
+            <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p class="text-xs text-white/50">Total Events</p>
+                <p class="mt-2 text-2xl font-semibold" id="statTotalEvents">—</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p class="text-xs text-white/50">Upcoming (30 days)</p>
+                <p class="mt-2 text-2xl font-semibold" id="statUpcoming">—</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p class="text-xs text-white/50">Organizers</p>
+                <p class="mt-2 text-2xl font-semibold" id="statOrganizers">—</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <p class="text-xs text-white/50">Templates</p>
+                <p class="mt-2 text-2xl font-semibold" id="statTemplates">—</p>
+              </div>
+            </section>
+
+            <!-- Pages -->
+            <section class="mt-6">
+              <!-- Overview -->
+              <div class="page" data-page="overview">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h3 class="text-base font-semibold">Getting started</h3>
+                  <p class="mt-2 text-sm text-white/70">
+                    Use <span class="text-white font-medium">Create Event</span> to add a new event,
+                    then <span class="text-white font-medium">Assign Organizer</span>, and finally set up
+                    your <span class="text-white font-medium">Timeline</span>.
+                  </p>
+
+                  <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <button data-goto="create-event" class="quickBtn rounded-xl bg-white px-4 py-3 text-sm font-semibold text-black hover:bg-zinc-200 transition">
+                      Create Event
+                    </button>
+                    <button data-goto="assign-organizer" class="quickBtn rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white/80 hover:bg-white/10 transition">
+                      Assign Organizer
+                    </button>
+                    <button data-goto="timeline-templates" class="quickBtn rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white/80 hover:bg-white/10 transition">
+                      Timeline Templates
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-base font-semibold">Recent activity</h3>
+                    <span class="text-xs text-white/50">Coming next</span>
+                  </div>
+                  <p class="mt-2 text-sm text-white/70">
+                    This will show event updates (created events, organizer assignments, timeline edits).
+                  </p>
+                </div>
+              </div>
+
+              <!-- Events -->
+              <div class="page hidden" data-page="events">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <h3 class="text-base font-semibold">Events</h3>
+                      <p class="mt-1 text-sm text-white/60">View and manage all created events.</p>
+                    </div>
+                    <button data-goto="create-event" class="quickBtn rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black hover:bg-zinc-200 transition">
+                      + New Event
+                    </button>
+                  </div>
+
+                  <div class="mt-4 overflow-x-auto">
+                    <table class="w-full text-sm">
+                      <thead class="text-white/60">
+                        <tr class="border-b border-white/10">
+                          <th class="py-3 text-left font-medium">Title</th>
+                          <th class="py-3 text-left font-medium">Date</th>
+                          <th class="py-3 text-left font-medium">Venue</th>
+                          <th class="py-3 text-left font-medium">Status</th>
+                          <th class="py-3 text-right font-medium">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="eventsTableBody" class="text-white/80">
+                        <!-- JS renders rows -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Create Event -->
+              <div class="page hidden" data-page="create-event">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h3 class="text-base font-semibold">Create Event</h3>
+                  <p class="mt-1 text-sm text-white/60">Create a new event record.</p>
+
+                  <div id="createEventMsg" class="hidden mt-4 rounded-xl border px-4 py-3 text-sm"></div>
+
+                  <form id="createEventForm" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                      <label class="mb-1 block text-sm text-white/70">Event title</label>
+                      <input id="eventTitle" type="text" required
+                        class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-white placeholder-white/40 outline-none focus:border-white/30"
+                        placeholder="e.g. Sarah & David Wedding" />
+                    </div>
+
+                    <div>
+                      <label class="mb-1 block text-sm text-white/70">Event date</label>
+                      <input id="eventDate" type="date" required
+                        class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-white outline-none focus:border-white/30" />
+                    </div>
+
+                    <div>
+                      <label class="mb-1 block text-sm text-white/70">Status</label>
+                      <select id="eventStatus"
+                        class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-white outline-none focus:border-white/30">
+                        <option value="draft">Draft</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="live">Live</option>
+                        <option value="completed">Completed</option>
+                      </select>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                      <label class="mb-1 block text-sm text-white/70">Venue</label>
+                      <input id="eventVenue" type="text"
+                        class="w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-white placeholder-white/40 outline-none focus:border-white/30"
+                        placeholder="e.g. Balmoral Hall, Victoria Island" />
+                    </div>
+
+                    <div class="sm:col-span-2 flex items-center gap-3 pt-2">
+                      <button type="submit"
+                        class="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-black hover:bg-zinc-200 transition"
+                        id="createEventBtn">
+                        Create Event
+                      </button>
+                      <button type="button" data-goto="events"
+                        class="quickBtn rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white/80 hover:bg-white/10 transition">
+                        View Events
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Organizers -->
+              <div class="page hidden" data-page="organizers">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h3 class="text-base font-semibold">Organizers</h3>
+                  <p class="mt-1 text-sm text-white/60">
+                    Manage organizers (later we’ll add create/edit organizer).
+                  </p>
+
+                  <div class="mt-4 rounded-xl border border-white/10 bg-black/30 p-4 text-sm text-white/70">
+                    Coming next: Organizer CRUD + assign them to events.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Assign Organizer -->
+              <div class="page hidden" data-page="assign-organizer">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h3 class="text-base font-semibold">Assign Organizer</h3>
+                  <p class="mt-1 text-sm text-white/60">Attach an organizer to an event.</p>
+
+                  <div class="mt-4 rounded-xl border border-white/10 bg-black/30 p-4 text-sm text-white/70">
+                    Next step: we’ll fetch events + organizers and insert into <code class="text-white">event_members</code>.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Timeline Templates -->
+              <div class="page hidden" data-page="timeline-templates">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h3 class="text-base font-semibold">Timeline Templates</h3>
+                  <p class="mt-1 text-sm text-white/60">
+                    Create reusable stage templates (Wedding, Conference, Birthday, etc.)
+                  </p>
+
+                  <div class="mt-4 rounded-xl border border-white/10 bg-black/30 p-4 text-sm text-white/70">
+                    Next step: template builder + copy template stages into <code class="text-white">event_timeline_stages</code>.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Settings -->
+              <div class="page hidden" data-page="settings">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h3 class="text-base font-semibold">Settings</h3>
+                  <p class="mt-1 text-sm text-white/60">Account and system settings.</p>
+
+                  <div class="mt-4 rounded-xl border border-white/10 bg-black/30 p-4 text-sm text-white/70">
+                    Coming next: Change password, access control, and audit logs.
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- Separate JS file -->
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
